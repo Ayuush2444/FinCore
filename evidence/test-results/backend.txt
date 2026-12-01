@@ -1,0 +1,245 @@
+time="2026-12-01T13:52:27+05:30" level=warning msg="Found orphan containers (fincore-nginx-1, fincore-prometheus-1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container fincore-backend-run-fa9787ff24ff Creating 
+ Container fincore-backend-run-fa9787ff24ff Created 
+
+> migrate
+> tsx src/migrate.ts
+
+Applied 001_core.sql
+Applied 002_risk_processing.sql
+Applied 003_correction_requests.sql
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> seed
+> tsx src/seed.ts
+
+Synthetic profiles and wallets seeded
+
+> test
+> vitest run --coverage.enabled --coverage.reporter=text --coverage.reporter=json-summary --coverage.reportsDirectory=/reports/backend
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ Vitest  fsModuleCache is enabled, but its directory "/app/node_modules/.vitest-cache" could not be created (EACCES: permission denied, mkdir '/app/node_modules/.vitest-cache'). Continuing without caching modules on disk. Set `fsModuleCache: false` to disable the cache and this warning.
+[90mstdout[2m | tests/contracts.test.ts[2m > [22m[2mpublic API and fixed precision[2m > [22m[2mreports health and correlates errors
+[22m[39m{"requestId":"cd9017cc-cf0e-4db7-852c-7359a5b1916f","method":"GET","status":200,"ms":3}
+
+[90mstdout[2m | tests/contracts.test.ts[2m > [22m[2mpublic API and fixed precision[2m > [22m[2mreports health and correlates errors
+[22m[39m{"requestId":"15dc554a-9bc2-4832-b9be-31f893ff310f","method":"GET","status":401,"ms":1}
+
+[90mstdout[2m | tests/contracts.test.ts[2m > [22m[2mpublic API and fixed precision[2m > [22m[2mserves local API documentation and marks idempotency requirements
+[22m[39m{"requestId":"2474f693-5806-4548-874e-8a348670b276","method":"GET","status":200,"ms":1}
+
+[90mstdout[2m | tests/contracts.test.ts[2m > [22m[2mpublic API and fixed precision[2m > [22m[2mserves local API documentation and marks idempotency requirements
+[22m[39m{"requestId":"266380c7-3dc5-4868-9c09-f19188522279","method":"GET","status":200,"ms":0}
+
+[90mstdout[2m | tests/contracts.test.ts[2m > [22m[2mpublic API and fixed precision[2m > [22m[2mserves local API documentation and marks idempotency requirements
+[22m[39m{"requestId":"da82a033-84a4-4f93-9c28-62a2de4b5fbb","method":"GET","status":200,"ms":4}
+
+ [32m✓[39m tests/contracts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"4aacf76f-9460-4977-ad69-07a85330e058","method":"POST","status":200,"ms":134}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"f25e6443-6fcd-4df5-a4f8-6019083ecf2b","method":"POST","status":200,"ms":34}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"1ec470b4-0428-4aa0-881b-302c53b0c51d","method":"POST","status":200,"ms":29}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"619c3e16-4858-42d5-98f1-d308d2a3db9e","method":"POST","status":200,"ms":29}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"841debb5-79ae-4778-9880-1ec706ca1f2e","method":"POST","status":200,"ms":6}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"9d51dfcd-362f-4a8b-acef-d6152c670977","method":"POST","status":200,"ms":30}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"20ad2d79-2bed-46c5-b809-a476d1821c94","method":"GET","status":200,"ms":51}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"cce40ca2-e30d-462f-9f8d-29b4cbe772ab","method":"GET","status":404,"ms":3}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"1e8e0b81-f613-4c1b-a93f-ac3e6b29aba9","method":"GET","status":403,"ms":1}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"0aeead96-27fd-4352-b7ae-b31d7e5e69ef","method":"POST","status":200,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"7813a4df-008d-42b0-944a-c38682a51fad","method":"POST","status":401,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mscopes data and revokes rotated sessions on refresh reuse
+[22m[39m{"requestId":"e9b7d386-644a-4209-bb47-ce8ee31d5bd6","method":"GET","status":401,"ms":1}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mrejects wrong and consumed MFA codes and expired access tokens
+[22m[39m{"requestId":"4294e5e8-84f9-48c1-970a-5ac4b608c57a","method":"POST","status":200,"ms":29}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mrejects wrong and consumed MFA codes and expired access tokens
+[22m[39m{"requestId":"6934f76f-f220-4401-8ded-49fe2cfaf15c","method":"POST","status":401,"ms":4}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mrejects wrong and consumed MFA codes and expired access tokens
+[22m[39m{"requestId":"ed485173-86a8-46af-8360-8b935049c400","method":"POST","status":200,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mrejects wrong and consumed MFA codes and expired access tokens
+[22m[39m{"requestId":"bc329d42-43d3-4465-9410-375562fafc30","method":"POST","status":401,"ms":1}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mrejects wrong and consumed MFA codes and expired access tokens
+[22m[39m{"requestId":"2d510520-8f23-45f7-b360-101c9de837d1","method":"GET","status":401,"ms":1}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"76d16aa3-204f-438b-9822-5ece4d4f0099","method":"POST","status":200,"ms":28}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"489f9d5c-52a3-4a12-a6a4-bcb41aa99786","method":"POST","status":200,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"f9157002-fb68-457b-87df-b8181a5a76d4","method":"POST","status":200,"ms":30}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"620975d4-afd3-44af-a65d-f2a7dc2f221b","method":"POST","status":200,"ms":31}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"1021cb1a-6173-4748-b59e-67e57d3038a3","method":"POST","status":200,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"c44d6d45-0882-4831-ad89-65f487417fdf","method":"POST","status":200,"ms":30}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"65439970-d151-4017-8398-f6b6e0f8399a","method":"GET","status":200,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"945dc6c8-91ae-4c9a-a028-119ac0e9959b","method":"GET","status":200,"ms":18}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"1e5ae2f9-6d6d-4261-b4d4-e84924b885ec","method":"POST","status":201,"ms":75}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"95764819-8a83-4f13-8e1a-1de15afd3c40","method":"POST","status":409,"ms":81}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"16e035a0-ab70-4ddd-9a2c-965e140fb921","method":"POST","status":201,"ms":11}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"ead83186-f1d0-4381-bca3-d80071e6be22","method":"POST","status":409,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"973bba1b-3a82-47d6-ab94-1d01ccdf66e7","method":"POST","status":201,"ms":97}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2menforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal
+[22m[39m{"requestId":"bff96285-30e8-4ab2-a1b0-c1815cf3960c","method":"GET","status":200,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"0dd12540-4d01-4e30-9ae8-087a6fa71ca5","method":"POST","status":201,"ms":33}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"f12eb50f-daf4-4f1c-912d-4bae1ae14f71","method":"POST","status":200,"ms":31}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"1fd4d502-807b-4ee3-8a56-3a9bd4e803e0","method":"POST","status":200,"ms":19}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"443625e1-ade6-40e7-a08b-2d430bab7b03","method":"PATCH","status":200,"ms":4}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"fb3aa560-4f31-4976-89f7-2b9de5448d60","method":"GET","status":200,"ms":8}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"8009456b-e0fc-4018-89f1-d6a423b3f574","method":"POST","status":201,"ms":5}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"85a3352f-42e3-42b7-a2c3-341a48a25c7d","method":"GET","status":200,"ms":3}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"67273a76-9cff-4288-9438-0783c2b636db","method":"GET","status":422,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"3b161bb0-be49-4cdb-b058-69a406681a1b","method":"GET","status":200,"ms":4}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mregisters an isolated customer and validates wallet and profile operations
+[22m[39m{"requestId":"0c13fa0b-1163-4207-98fa-285423b64532","method":"POST","status":403,"ms":1}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"dd767693-e1a6-4bf3-83af-d8dc571285e7","method":"POST","status":200,"ms":31}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"a164a689-0af0-4950-91e4-d7ab7deb373e","method":"POST","status":200,"ms":6}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"ebb3f6f4-8be4-4aeb-bb72-86d8209c88b0","method":"POST","status":200,"ms":29}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"75234c96-50ec-4ab2-92af-61373b5b2e63","method":"POST","status":200,"ms":28}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"c820138c-dd2c-4017-abf1-5616d0ead47e","method":"POST","status":200,"ms":4}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"de0e7867-6ae9-4d95-9eab-f24c37b5a547","method":"POST","status":200,"ms":30}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"c1733267-a2ab-4698-8bb8-a61f0f19b2f6","method":"GET","status":200,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"337c3059-589b-48b1-8ac7-c5f3b713e5be","method":"POST","status":201,"ms":25}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"ed5ad36c-2b2a-4cd0-92cf-c79764340714","method":"POST","status":200,"ms":11}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"072d3e02-e772-46ea-9ebf-298ab3f6b09a","method":"POST","status":200,"ms":22}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"c159805e-ee4a-4168-8152-c46b7f83b0f0","method":"POST","status":200,"ms":52}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"e2421985-4143-472b-a506-d85333f2478f","method":"POST","status":201,"ms":25}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"89b0a1cb-f81f-481a-8acc-57f8a8efe282","method":"POST","status":200,"ms":10}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"92a03af2-e055-4cac-b8db-d6d4ee5c369f","method":"POST","status":201,"ms":35}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"9213f5d5-0988-4f0e-8f88-f9059d355d94","method":"POST","status":201,"ms":29}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"427f3976-8014-4337-b837-48d208168742","method":"GET","status":200,"ms":2}
+
+[90mstdout[2m | tests/integration.test.ts[2m > [22m[2mPostgreSQL financial flows[2m > [22m[2mreplays failed signed settlements safely, reconciles mismatches and refunds captured payments
+[22m[39m{"requestId":"d9194cef-8f38-4f1a-98f2-ce1ece627229","method":"GET","status":200,"ms":1}
+
+ [32m✓[39m tests/integration.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1244[2mms[22m[39m
+   [32m✓[39m PostgreSQL financial flows [2m(6)[22m
+     [33m[2m✓[22m[39m scopes data and revokes rotated sessions on refresh reuse[33m 358[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal[33m 362[2mms[22m[39m
+     [33m[2m✓[22m[39m replays failed signed settlements safely, reconciles mismatches and refunds captured payments[33m 342[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 08:22:29
+[2m   Duration [22m 1.77s[2m (tests 64%, import 20%, transform 14%, worker 2%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+----------------|---------|----------|---------|---------|----------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+----------------|---------|----------|---------|---------|----------------------
+All files       |   73.51 |    63.69 |   66.66 |   76.38 |                      
+ app.ts         |   59.03 |    45.45 |   50.81 |   59.82 | ...8,342-344,347-349 
+ auth.ts        |   97.29 |    91.66 |     100 |     100 | 53                   
+ contracts.ts   |     100 |      100 |     100 |     100 |                      
+ corrections.ts |   11.42 |        0 |       0 |   13.79 | 10-15,18-34,37-48    
+ db.ts          |     100 |      100 |     100 |     100 |                      
+ identity.ts    |   82.35 |       60 |   73.33 |   85.71 | 35-36,49,78,94-99    
+ ledger.ts      |   88.37 |    72.22 |     100 |   97.05 | 67                   
+ openapi.ts     |     100 |      100 |     100 |     100 |                      
+ payments.ts    |   87.01 |    74.28 |     100 |    98.5 | 22                   
+----------------|---------|----------|---------|---------|----------------------

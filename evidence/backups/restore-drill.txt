@@ -1,0 +1,1 @@
+Backup authenticated, restored to an isolated database, and passed the journal balance check.

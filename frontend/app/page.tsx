@@ -1,15 +1,14 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { QueryClient, QueryClientProvider, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useRef, useState } from 'react'
+import { Action } from './action'
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 type Row=Record<string,unknown>
 type Session={access:string,refresh:string}
 type Person={id:string,email:string,role:string}
-type Field={name:string,label:string,type?:string,options?:{value:string,label:string}[]}
 const queryClient=new QueryClient({defaultOptions:{queries:{retry:false}}})
 const display=(value:unknown)=>Array.isArray(value)?value.join(', '):String(value??'—')
 const money=(value:unknown)=>'₹'+String(value??'0.00').replace(/\B(?=(\d{3})+(?!\d)\.)/g,',')
@@ -26,23 +25,6 @@ async function api<T>(path:string, token?:string, method='GET', body?:object, ke
   const data=await response.json()
   if(!response.ok) throw new Error(pretty(data.error?.code??'Request failed'))
   return data.data
-}
-
-function Action({title,fields,submit}:{title:string,fields:Field[],submit:(data:Record<string,string>)=>Promise<unknown>}) {
-  const prefix=useId()
-  const form=useForm<Record<string,string>>()
-  const action=useMutation({mutationFn:submit,onSuccess:()=>form.reset()})
-  return <form className="card form" onSubmit={form.handleSubmit(values=>action.mutate(values))}>
-    <h2>{title}</h2>
-    <div className="fields">{fields.map(field=><div key={field.name}><label htmlFor={prefix+field.name}>{field.label}</label>
-      {field.options?<select id={prefix+field.name} required {...form.register(field.name)}><option value="">Select…</option>
-        {field.options.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select>
-        :<input id={prefix+field.name} required type={field.type??'text'} {...form.register(field.name)}/>}
-    </div>)}</div>
-    <button className="primary" disabled={action.isPending}>{action.isPending?'Working…':title}</button>
-    {action.isError&&<p role="alert" className="error">{action.error.message}</p>}
-    {action.isSuccess&&<p role="status" className="success">Saved.</p>}
-  </form>
 }
 
 function Login({done}:{done:(session:Session)=>void}) {

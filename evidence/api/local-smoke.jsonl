@@ -1,0 +1,4 @@
+{"time":"2026-12-01T08:11:10.983Z","check":"customer transfer, dispute, statement and reversal","transfer":"9c687f8a-75b3-4e60-b3d8-282ffa8282d5","dispute":"595c21e2-4681-4845-8b17-7d23f205a403"}
+{"time":"2026-12-01T08:11:11.261Z","check":"signed payment replay, refund, reconciliation and role boundaries","intent":"59d1397e-54f9-4a5a-ad33-8049657d9173","reconciliation":"dae8dba0-1870-4b3c-b702-c72b2f6ba373"}
+{"time":"2026-12-01T08:11:18.526Z","check":"worker delivered simulated email and SMS","channels":["email","sms"]}
+{"time":"2026-12-01T08:11:18.611Z","check":"opening balance preserved after correction flows","currency":"INR"}

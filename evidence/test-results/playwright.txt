@@ -1,0 +1,16 @@
+
+> test
+> playwright test
+
+
+Running 3 tests using 2 workers
+
+(node:25768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\operations.spec.ts:14:1 › operations dashboard exposes reconciliation and scoped navigation (1.2s)
+  ok 3 tests\operations.spec.ts:24:1 › operations navigation stays usable in dark mode on mobile (744ms)
+  ok 1 tests\dashboard.spec.ts:3:1 › customer signs in, posts a synthetic transfer and downloads a statement (2.0s)
+
+  3 passed (3.2s)

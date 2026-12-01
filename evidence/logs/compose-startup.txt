@@ -1,0 +1,367 @@
+ Image fincore-backend Building 
+ Image fincore-worker Building 
+ Image fincore-frontend Building 
+ Image fincore-analytics-service Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.84kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 246B done
+#2 DONE 0.0s
+
+#3 [analytics-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 254B done
+#3 DONE 0.0s
+
+#4 [backend internal] load build definition from Dockerfile
+#4 transferring dockerfile: 239B 0.0s done
+#4 DONE 0.0s
+
+#5 [backend internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 ...
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [analytics-service internal] load metadata for docker.io/library/python:3.11-slim
+#8 DONE 1.7s
+
+#5 [backend internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 1.7s
+
+#9 [analytics-service internal] load .dockerignore
+#9 transferring context: 73B done
+#9 DONE 0.0s
+
+#10 [frontend internal] load .dockerignore
+#10 transferring context: 97B done
+#10 DONE 0.0s
+
+#11 [worker internal] load .dockerignore
+#11 transferring context: 64B done
+#11 DONE 0.0s
+
+#12 [analytics-service internal] load build context
+#12 transferring context: 243B 0.0s done
+#12 DONE 0.0s
+
+#13 [analytics-service 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#13 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#13 DONE 0.0s
+
+#14 [analytics-service 2/5] WORKDIR /app
+#14 CACHED
+
+#15 [backend 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#15 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#15 DONE 0.0s
+
+#16 [worker internal] load build context
+#16 transferring context: 121.93kB 0.0s done
+#16 DONE 0.0s
+
+#17 [analytics-service 3/5] COPY requirements.txt ./
+#17 DONE 0.0s
+
+#18 [backend 2/7] WORKDIR /app
+#18 CACHED
+
+#19 [backend 3/8] COPY package*.json ./
+#19 DONE 0.0s
+
+#20 [frontend internal] load build context
+#20 transferring context: 321.85kB 0.0s done
+#20 DONE 0.1s
+
+#21 [frontend 3/7] COPY package*.json ./
+#21 DONE 0.0s
+
+#22 [backend 4/8] RUN npm ci
+#22 5.488 npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+#22 8.410 npm warn deprecated cron-parser@4.9.0: v4 is no longer maintained, upgrade to v5
+#22 ...
+
+#23 [analytics-service 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#23 ...
+
+#24 [frontend 4/7] RUN npm ci
+#24 ...
+
+#23 [analytics-service 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#23 19.04 Collecting fastapi==0.115.12 (from -r requirements.txt (line 1))
+#23 19.10   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#23 21.65 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 2))
+#23 21.67   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#23 22.22 Collecting pydantic==2.11.4 (from -r requirements.txt (line 3))
+#23 22.23   Downloading pydantic-2.11.4-py3-none-any.whl.metadata (66 kB)
+#23 22.31      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.6/66.6 kB 1.1 MB/s eta 0:00:00
+#23 22.46 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#23 22.47   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#23 22.77 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#23 22.78   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#23 22.83 Collecting click>=7.0 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#23 22.84   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#23 22.86 Collecting h11>=0.8 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#23 22.86   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#23 22.89 Collecting annotated-types>=0.6.0 (from pydantic==2.11.4->-r requirements.txt (line 3))
+#23 22.90   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#23 ...
+
+#22 [backend 4/8] RUN npm ci
+#22 28.55 
+#22 28.55 added 187 packages, and audited 188 packages in 28s
+#22 28.55 
+#22 28.55 51 packages are looking for funding
+#22 28.55   run `npm fund` for details
+#22 28.56 
+#22 28.56 found 0 vulnerabilities
+#22 28.56 npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+#22 28.56 npm warn install-scripts   @scarf/scarf@1.4.0 (postinstall: node ./report.js)
+#22 28.56 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#22 28.56 npm warn install-scripts   msgpackr-extract@3.0.7 (install: node-gyp-build-optional-packages)
+#22 28.56 npm warn install-scripts
+#22 28.56 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#22 28.56 npm notice
+#22 28.56 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#22 28.56 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#22 28.56 npm notice To update run: npm install -g npm@12.2.3
+#22 28.56 npm notice
+#22 DONE 28.7s
+
+#23 [analytics-service 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#23 ...
+
+#22 [backend 4/8] RUN npm ci
+#22 DONE 28.7s
+
+#25 [backend 5/8] COPY tsconfig.json ./
+#25 DONE 0.1s
+
+#26 [worker 6/8] COPY src ./src
+#26 DONE 0.0s
+
+#26 [backend 6/8] COPY src ./src
+#26 DONE 0.0s
+
+#27 [backend 7/8] COPY migrations ./migrations
+#27 DONE 0.0s
+
+#28 [backend 8/8] RUN npm run build
+#28 0.227 
+#28 0.227 > build
+#28 0.227 > tsc
+#28 0.227 
+#28 DONE 1.6s
+
+#23 [analytics-service 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#23 30.05 Collecting pydantic-core==2.33.2 (from pydantic==2.11.4->-r requirements.txt (line 3))
+#23 30.07   Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+#23 30.09 Collecting typing-inspection>=0.4.0 (from pydantic==2.11.4->-r requirements.txt (line 3))
+#23 30.10   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#23 30.15 Collecting anyio<5,>=3.6.2 (from starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#23 30.15   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#23 30.19 Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette<0.47.0,>=0.40.0->fastapi==0.115.12->-r requirements.txt (line 1))
+#23 30.20   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#23 30.22 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#23 ...
+
+#28 [worker 8/8] RUN npm run build
+#28 DONE 1.6s
+
+#29 [backend] exporting to image
+#29 exporting layers
+#29 exporting layers 4.4s done
+#29 exporting manifest sha256:3b6eee183d51d027299e78a2da2693f2d63b9fc0c7f2d1cb1e37d7500d3ce529 0.0s done
+#29 exporting config sha256:7408f72fdfce73744367ee607eef023ecce87124fa98edc9a100c31f269aae78 0.0s done
+#29 exporting attestation manifest sha256:7d424e2ed2611bb04001c5a291a3708830d8b9ce498bd6df12224fb4c2356f2a 0.0s done
+#29 exporting manifest list sha256:0a5e2ef21f8b86ea3162452e1aaeeef9feaeffa3197bf075836759e7d7024a2b 0.0s done
+#29 naming to docker.io/library/fincore-backend:latest done
+#29 unpacking to docker.io/library/fincore-backend:latest
+#29 unpacking to docker.io/library/fincore-backend:latest 1.1s done
+#29 DONE 5.7s
+
+#30 [worker] exporting to image
+#30 exporting layers 4.4s done
+#30 exporting manifest sha256:e2afab9f431155749cef0403d727d02f285f0489572d15f18f14fe81eeb79aa0 0.0s done
+#30 exporting config sha256:66d88b7aed1bf61319c705d525ae4d3b2a51c32b44ce3462573c6dcb6bcf4eee 0.0s done
+#30 exporting attestation manifest sha256:46cc5c9ab2a7cd8aed32d5d5803a36333ab0403b263a988ad0f0d980842c4a4a 0.0s done
+#30 exporting manifest list sha256:17b3115ff7324a903d9e487704430d4a411da458fb74444bd23b469b493e8b16 0.0s done
+#30 naming to docker.io/library/fincore-worker:latest done
+#30 unpacking to docker.io/library/fincore-worker:latest 1.1s done
+#30 DONE 5.7s
+
+#31 [backend] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [worker] resolving provenance for metadata file
+#32 DONE 0.0s
+
+#23 [analytics-service 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#23 31.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.2/95.2 kB 660.6 kB/s eta 0:00:00
+#23 31.03 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#23 31.23    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 kB 329.7 kB/s eta 0:00:00
+#23 31.24 Downloading pydantic-2.11.4-py3-none-any.whl (443 kB)
+#23 34.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 443.9/443.9 kB 123.0 kB/s eta 0:00:00
+#23 34.88 Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+#23 44.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 220.1 kB/s eta 0:00:00
+#23 44.52 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#23 44.54 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#23 44.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 711.1 kB/s eta 0:00:00
+#23 44.72 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#23 44.90 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#23 44.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 1.3 MB/s eta 0:00:00
+#23 44.99 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#23 45.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 944.8 kB/s eta 0:00:00
+#23 45.06 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#23 45.08 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#23 45.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 691.8 kB/s eta 0:00:00
+#23 45.29 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#23 45.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 1.7 MB/s eta 0:00:00
+#23 45.46 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, uvicorn, typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+#23 46.06 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.12 h11-0.16.0 idna-3.20 pydantic-2.11.4 pydantic-core-2.33.2 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.34.2
+#23 46.06 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#23 46.15 
+#23 46.15 [notice] A new release of pip is available: 24.0 -> 26.3
+#23 46.15 [notice] To update, run: pip install --upgrade pip
+#23 DONE 46.4s
+
+#24 [frontend 4/7] RUN npm ci
+#24 ...
+
+#33 [analytics-service 5/5] COPY app ./app
+#33 DONE 0.0s
+
+#24 [frontend 4/7] RUN npm ci
+#24 46.48 
+#24 46.48 added 161 packages, and audited 168 packages in 46s
+#24 46.48 
+#24 46.48 34 packages are looking for funding
+#24 46.48   run `npm fund` for details
+#24 46.48 
+#24 46.48 found 0 vulnerabilities
+#24 46.48 npm notice
+#24 46.48 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#24 46.48 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#24 46.48 npm notice To update run: npm install -g npm@12.2.3
+#24 46.48 npm notice
+#24 DONE 46.5s
+
+#34 [frontend 5/7] COPY . .
+#34 DONE 0.1s
+
+#35 [analytics-service] exporting to image
+#35 exporting layers
+#35 exporting layers 0.8s done
+#35 exporting manifest sha256:35d76c100944731f5500fd3bd3e9932189db255802a4dab3bfeb9f12cf3b6cb1 0.0s done
+#35 exporting config sha256:2ba58f240f9419ddf0cb4298a79d97fafd1f27b7b7eb637224e1915f7181ff9e 0.0s done
+#35 exporting attestation manifest sha256:1cdd9c822495abd06df3dddb260272c8ae5ed8bc8bcc6ef6015bab3c06fba0b4
+#35 exporting attestation manifest sha256:1cdd9c822495abd06df3dddb260272c8ae5ed8bc8bcc6ef6015bab3c06fba0b4 0.0s done
+#35 exporting manifest list sha256:c16ab3f8d6b0d5ea3a5f05f26b5bd6fe42cfa7041b6ad3746e4162e7ae75f7fc 0.0s done
+#35 naming to docker.io/library/fincore-analytics-service:latest done
+#35 unpacking to docker.io/library/fincore-analytics-service:latest
+#35 unpacking to docker.io/library/fincore-analytics-service:latest 0.4s done
+#35 DONE 1.4s
+
+#36 [frontend 6/7] RUN npm run build
+#36 0.235 
+#36 0.235 > build
+#36 0.235 > next build
+#36 0.235 
+#36 0.488 ▲ Next.js 16.4.6 (Turbopack)
+#36 0.501 ✓ Running next.config took 12ms
+#36 0.519 
+#36 0.540   Creating an optimized production build ...
+#36 ...
+
+#37 [analytics-service] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#36 [frontend 6/7] RUN npm run build
+#36 3.679 ✓ Compiled successfully in 3.1s
+#36 3.683   Running TypeScript ...
+#36 6.256   Finished TypeScript in 2.6s ...
+#36 6.258   Collecting page data using 5 workers ...
+#36 6.569   Generating static pages using 5 workers (0/3) ...
+#36 6.870 ✓ Generating static pages using 5 workers (3/3) in 301ms
+#36 6.875   Finalizing page optimization ...
+#36 6.882 
+#36 6.883 Route (app)
+#36 6.883 ┌ ○ /
+#36 6.883 ├ ○ /_not-found
+#36 6.883 └ ƒ /api/v1/[...path]
+#36 6.883 
+#36 6.883 
+#36 6.883 ○  (Static)   prerendered as static content
+#36 6.883 ƒ  (Dynamic)  server-rendered on demand
+#36 6.883 
+#36 DONE 6.9s
+
+#38 [frontend 7/7] RUN chown -R node:node /app/.next
+#38 DONE 0.6s
+
+#39 [frontend] exporting to image
+#39 exporting layers
+#39 exporting layers 17.9s done
+#39 exporting manifest sha256:70643e28f8b6e3d400ffbd2f1b75d0298b3327ddd6cd4720daa4e58c016af88f 0.0s done
+#39 exporting config sha256:e7a4b9794ac34dc5c669893b99ca509786b2feda4374f2ebe3a0c9f326d75368 0.0s done
+#39 exporting attestation manifest sha256:d4c63c69db2f4c4ac3132ad9176c78533938416907b2dce8adff22ce62966b42 0.0s done
+#39 exporting manifest list sha256:ee1c2584eaee281bf8ed4b3c0c3a4ee6f4c2e1ed6a80cdca78281b1e63382461 0.0s done
+#39 naming to docker.io/library/fincore-frontend:latest done
+#39 unpacking to docker.io/library/fincore-frontend:latest
+#39 unpacking to docker.io/library/fincore-frontend:latest 4.0s done
+#39 DONE 22.0s
+
+#40 [frontend] resolving provenance for metadata file
+#40 DONE 0.0s
+ Image fincore-analytics-service Built 
+ Image fincore-backend Built 
+ Image fincore-worker Built 
+ Image fincore-frontend Built 
+ Container fincore-nginx-1 Running 
+ Container fincore-prometheus-1 Running 
+ Container fincore-postgres-1 Running 
+ Container fincore-redis-1 Running 
+ Container fincore-analytics-service-1 Recreate 
+ Container fincore-analytics-service-1 Recreated 
+ Container fincore-backend-1 Recreate 
+ Container fincore-backend-1 Recreated 
+ Container fincore-frontend-1 Recreate 
+ Container fincore-worker-1 Recreate 
+ Container fincore-worker-1 Recreated 
+ Container fincore-frontend-1 Recreated 
+ Container fincore-analytics-service-1 Starting 
+ Container fincore-postgres-1 Waiting 
+ Container fincore-redis-1 Waiting 
+ Container fincore-redis-1 Healthy 
+ Container fincore-postgres-1 Healthy 
+ Container fincore-analytics-service-1 Started 
+ Container fincore-analytics-service-1 Waiting 
+ Container fincore-analytics-service-1 Healthy 
+ Container fincore-backend-1 Starting 
+ Container fincore-backend-1 Started 
+ Container fincore-backend-1 Waiting 
+ Container fincore-backend-1 Healthy 
+ Container fincore-worker-1 Starting 
+ Container fincore-frontend-1 Starting 
+ Container fincore-worker-1 Started 
+ Container fincore-frontend-1 Started 
+ Container fincore-worker-1 Waiting 
+ Container fincore-nginx-1 Waiting 
+ Container fincore-prometheus-1 Waiting 
+ Container fincore-frontend-1 Waiting 
+ Container fincore-postgres-1 Waiting 
+ Container fincore-redis-1 Waiting 
+ Container fincore-analytics-service-1 Waiting 
+ Container fincore-backend-1 Waiting 
+ Container fincore-prometheus-1 Healthy 
+ Container fincore-analytics-service-1 Healthy 
+ Container fincore-worker-1 Healthy 
+ Container fincore-redis-1 Healthy 
+ Container fincore-backend-1 Healthy 
+ Container fincore-nginx-1 Healthy 
+ Container fincore-postgres-1 Healthy 
+ Container fincore-frontend-1 Healthy 

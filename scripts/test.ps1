@@ -8,6 +8,8 @@ npm.cmd --prefix backend test
 Assert-Command
 npm.cmd --prefix frontend run build
 Assert-Command
+npm.cmd --prefix frontend run test:component
+Assert-Command
 Push-Location analytics-service
 try {
     & ../.venv/Scripts/python.exe -m pytest

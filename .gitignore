@@ -5,6 +5,7 @@ node_modules/
 .tmp/
 __pycache__/
 .pytest_cache/
+.coverage
 .env
 .env.local
 /data/

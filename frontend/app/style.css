@@ -20,7 +20,7 @@ aside{background:#102a30;color:#e1f1ef;padding:26px 18px;--muted:#a9cac7;--surfa
 nav{display:grid;gap:7px;margin:12px 0 28px}
 nav button{text-align:left;border-color:transparent;background:transparent}
 nav button:hover,nav button[aria-current]{background:#22524e;border-color:#4b817a}
-.workspace{width:100%;max-width:1480px;padding:28px clamp(16px,4vw,52px)}
+.workspace{min-width:0;width:100%;max-width:1480px;padding:28px clamp(16px,4vw,52px)}
 header,.section-head,.account,.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{margin-bottom:24px}
 .account{font-size:.88rem}
@@ -42,5 +42,5 @@ th,td{border-bottom:1px solid var(--line);padding:10px;white-space:nowrap}
 th{text-transform:capitalize;color:var(--muted)}
 .pagination{justify-content:flex-start;margin-top:12px;font-size:.84rem}
 .chart{height:220px;width:100%}
-@media(max-width:720px){.shell{grid-template-columns:1fr}aside{padding:14px}.brand{margin-bottom:14px}nav{display:flex;flex-wrap:wrap;margin:8px 0 12px}nav button{font-size:.83rem}.workspace{padding-top:18px}}
+@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr)}aside{padding:14px}.brand{margin-bottom:14px}nav{display:flex;flex-wrap:wrap;margin:8px 0 12px}nav button{font-size:.83rem}.workspace{padding-top:18px}}
 

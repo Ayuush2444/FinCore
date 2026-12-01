@@ -1,3 +1,4 @@
+param([switch]$RecreatePython)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $env:TEMP = Join-Path $PWD '.tmp'
@@ -13,8 +14,20 @@ if (!(Test-Path '.env')) {
     }
     [IO.File]::WriteAllLines((Join-Path $PWD '.env'), $lines)
 }
-if (!(Test-Path '.venv/Scripts/python.exe')) { python -m venv .venv; Assert-Command }
-& ./.venv/Scripts/python.exe -m pip install --cache-dir .cache/pip -r analytics-service/requirements.txt
+$venv = Join-Path $PWD '.venv'
+if ($RecreatePython -and (Test-Path -LiteralPath $venv)) {
+    $directory = Get-Item -LiteralPath $venv -Force
+    if (!$directory.PSIsContainer -or $directory.FullName -ne $venv -or
+        ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'The .venv path must be an ordinary directory inside the FinCore workspace.'
+    }
+    python -m venv --clear $venv
+    Assert-Command
+} elseif (!(Test-Path '.venv/Scripts/python.exe')) {
+    python -m venv $venv
+    Assert-Command
+}
+& ./.venv/Scripts/python.exe -m pip install --cache-dir .cache/pip -r analytics-service/requirements-dev.txt
 Assert-Command
 foreach ($project in 'backend','frontend') {
     npm.cmd ci --prefix $project --cache .cache/npm

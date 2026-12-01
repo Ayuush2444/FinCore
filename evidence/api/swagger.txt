@@ -1,0 +1,1 @@
+OpenAPI 3.0.3, 40 paths, Swagger HTML 200, Swagger bundle 200

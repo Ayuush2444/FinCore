@@ -76,6 +76,28 @@ describe.runIf(process.env.FINCORE_DB_TEST==='1')('PostgreSQL financial flows',(
     expect(after.balance).toBe(source.balance)
   })
 
+  it('registers an isolated customer and validates wallet and profile operations',async()=>{
+    const email=randomUUID()+'@fincore.test'
+    const register=await api.post('/api/v1/auth/register').send({email,password,displayName:'First name'})
+    expect(register.status).toBe(201)
+    const log=await api.post('/api/v1/auth/login').send({email,password})
+    const {challenge,simulatedCode}=log.body.data
+    const result=await api.post('/api/v1/auth/mfa').send({challenge,code:simulatedCode})
+    const auth='Bearer '+result.body.data.access
+    expect((await api.patch('/api/v1/profile').set('Authorization',auth).send({displayName:'Updated name'})).status).toBe(200)
+    expect((await api.get('/api/v1/profile').set('Authorization',auth)).body.data.display_name).toBe('Updated name')
+    const wallet=await api.post('/api/v1/wallets').set('Authorization',auth).send({label:'New wallet'})
+    expect(wallet.status).toBe(201)
+    expect((await api.get('/api/v1/wallet-summary').set('Authorization',auth)).body.data)
+      .toEqual({balance:'0.00',held:'0.00',available:'0.00',month_transfers:'0.00'})
+    expect((await api.get('/api/v1/wallets?limit=101').set('Authorization',auth)).status).toBe(422)
+    const statement=await api.get('/api/v1/wallets/'+wallet.body.data.id+'/statement?format=csv').set('Authorization',auth)
+    expect(statement.headers['content-type']).toContain('text/csv')
+    expect(statement.text).toBe('id,kind,date,side,amount\n')
+    expect((await api.post('/api/v1/payments').set('Authorization',auth).send({wallet:wallet.body.data.id,amount:'1.00'})).status)
+      .toBe(403)
+  })
+
   it('rejects unbalanced journals, rolls back failed writes and protects posted entries',async()=>{
     await expect(transaction(client=>client.query("INSERT INTO ledger_transactions(kind) VALUES('test')")))
       .rejects.toMatchObject({code:'23514'})

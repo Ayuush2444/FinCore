@@ -1,0 +1,7 @@
+ Container fincore-analytics-service-1 Paused 
+{"time":"2026-12-01T08:16:40.990Z","check":"analytics paused to simulate request timeouts"}
+{"time":"2026-12-01T08:17:01.587Z","check":"worker recorded terminal failure after retries","failed":1}
+ Container fincore-analytics-service-1 Unpaused 
+{"time":"2026-12-01T08:17:01.729Z","check":"analytics resumed"}
+{"time":"2026-12-01T08:17:02.774Z","check":"worker risk alert","transfer":"24b766dd-b678-4710-b2fd-38bb81bd867e","flags":["high_velocity"],"score":40}
+{"time":"2026-12-01T08:17:02.926Z","check":"risk burst compensated","reversals":6}

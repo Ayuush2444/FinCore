@@ -16,6 +16,15 @@ describe('public API and fixed precision', () => {
     for (const value of [0.1, '0.00', '-1.00', '0.001', '1e5']) expect(amount.safeParse(value).success).toBe(false)
     expect(amount.parse('0.01')).toBe('0.01')
   })
+  it('serves local API documentation and marks idempotency requirements', async () => {
+    const specification = await request(app).get('/api/v1/openapi.json')
+    expect(specification.status).toBe(200)
+    expect(specification.body.openapi).toBe('3.0.3')
+    expect(specification.body.paths['/transfers'].post.parameters).toContainEqual(
+      expect.objectContaining({name:'Idempotency-Key',required:true,in:'header'}))
+    expect((await request(app).get('/api/v1/docs')).status).toBe(200)
+    expect((await request(app).get('/api/v1/docs/swagger-ui.css')).status).toBe(200)
+  })
   it('validates signed webhook data and freshness', () => {
     process.env.WEBHOOK_SECRET = 'test-only'
     const event={id:randomUUID(),intent:randomUUID(),amount:'1.00',outcome:'failed'}
