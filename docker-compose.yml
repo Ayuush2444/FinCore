@@ -1,0 +1,85 @@
+name: fincore
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fincore
+      POSTGRES_USER: fincore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env first}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fincore -d fincore"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [private]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [private]
+  analytics-service:
+    build: ./analytics-service
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  backend:
+    build: ./backend
+    environment: &backend-env
+      DATABASE_URL: postgresql://fincore:${POSTGRES_PASSWORD}@postgres:5432/fincore
+      REDIS_HOST: redis
+      ANALYTICS_URL: http://analytics-service:8000
+      MFA_SECRET: ${MFA_SECRET:?Create .env first}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Create .env first}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      analytics-service:
+        condition: service_healthy
+    command: ["sh", "-c", "npm run migrate && npm run seed && npm start"]
+    networks: [private, edge]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    build: ./backend
+    environment: *backend-env
+    command: ["node", "dist/worker.js"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [private]
+  frontend:
+    build: ./frontend
+    environment:
+      API_ORIGIN: http://backend:4000
+    ports:
+      - "127.0.0.1:${FINCORE_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+networks:
+  private:
+    internal: true
+  edge:
+

@@ -13,3 +13,4 @@ __pycache__/
 dist/
 *.tsbuildinfo
 /evidence/backups/*.enc
+/evidence/test-results/browser/

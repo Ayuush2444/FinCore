@@ -5,6 +5,7 @@ import { app } from '../src/app.js'
 import { db, transaction } from '../src/db.js'
 import { post } from '../src/ledger.js'
 import { signature } from '../src/payments.js'
+import { hash } from '../src/auth.js'
 
 const api=request(app)
 const password='Local-FinCore-2026!'
@@ -36,11 +37,27 @@ describe.runIf(process.env.FINCORE_DB_TEST==='1')('PostgreSQL financial flows',(
     expect((await api.get('/api/v1/auth/me').set('Authorization','Bearer '+rotation.body.data.access)).status).toBe(401)
   })
 
+  it('rejects wrong and consumed MFA codes and expired access tokens',async()=>{
+    const challenge=await api.post('/api/v1/auth/login').send({email:'support@fincore.test',password})
+    expect(challenge.status).toBe(200)
+    const {challenge:id,simulatedCode}=challenge.body.data
+    const attempt=(code:string)=>api.post('/api/v1/auth/mfa').send({challenge:id,code})
+    const wrong=simulatedCode==='111111'?'222222':'111111'
+    expect((await attempt(wrong)).status).toBe(401)
+    const session=await attempt(simulatedCode)
+    expect(session.status).toBe(200)
+    expect((await attempt(simulatedCode)).status).toBe(401)
+    const access=session.body.data.access
+    await db.query("UPDATE sessions SET access_expires=now()-interval '1 second' WHERE access_hash=$1",[hash(access)])
+    expect((await api.get('/api/v1/auth/me').set('Authorization','Bearer '+access)).status).toBe(401)
+  })
+
   it('enforces concurrent spend limits, deduplicates transfer and reverses with a balanced journal',async()=>{
     const user=await login('customer')
     const finance=await login('finance')
     const source=(await api.get('/api/v1/wallets').set('Authorization',user.auth)).body.data.find((w:{label:string})=>w.label==='Primary wallet')
-    const beneficiary=(await api.get('/api/v1/beneficiaries').set('Authorization',user.auth)).body.data[0]
+    const beneficiary=(await api.get('/api/v1/beneficiaries').set('Authorization',user.auth)).body.data
+      .find((row:{label:string})=>row.label==='Demo recipient')
     const input={source:source.id,beneficiary:beneficiary.id,amount:'3000.00'}
     const send=(key:string,body=input)=>api.post('/api/v1/transfers').set('Authorization',user.auth).set('Idempotency-Key',key).send(body)
     const keys=[randomUUID(),randomUUID()]

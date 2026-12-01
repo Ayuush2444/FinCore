@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test'
+
+test('customer signs in through simulated MFA and opens transfer and statement screens', async ({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Email').fill('customer@fincore.test')
+  await page.getByLabel('Password').fill('Local-FinCore-2026!')
+  await page.getByRole('button',{name:'Sign in',exact:true}).click()
+  const code=page.locator('[role=status] strong')
+  await expect(code).toHaveText(/^\d{6}$/)
+  await page.getByLabel('Verification code').fill(await code.innerText())
+  await page.getByRole('button',{name:'Verify code'}).click()
+  await expect(page.getByRole('heading',{name:'Overview'})).toBeVisible()
+  await expect(page.getByText('Primary wallet · SIMULATED')).toBeVisible()
+  await expect(page.getByText('Total balance · SIMULATED')).toBeVisible()
+  await expect(page.getByText('Loading records…')).toHaveCount(0)
+  await page.screenshot({path:'../evidence/screenshots/customer-overview.png',fullPage:true})
+  await page.getByRole('button',{name:'Transfers',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Send simulated funds'})).toBeVisible()
+  await page.getByRole('button',{name:'Statements',exact:true}).click()
+  await page.getByLabel('Wallet',{exact:true}).selectOption({label:'Primary wallet'})
+  const download=page.waitForEvent('download')
+  await page.getByRole('button',{name:'Download CSV'}).click()
+  expect((await download).suggestedFilename()).toBe('fincore-simulated-statement.csv')
+})
+

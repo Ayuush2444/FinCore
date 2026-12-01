@@ -45,6 +45,7 @@ add('/auth/logout','post','Revoke session',{status:204})
 add('/profile','get','Current display profile')
 add('/profile','patch','Update display name',{body:{displayName:text}})
 add('/wallets','get','List own simulated wallets',{paged:true})
+add('/wallet-summary','get','Summarize owned wallet balances and this month’s net posted outgoing transfers')
 add('/wallets','post','Create a wallet',{status:201,body:{label:text}})
 add('/wallets/{id}','get','Get owned wallet and available balance')
 add('/wallets/{id}/statement','get','Read or download journal lines',{paged:true,csv:true,

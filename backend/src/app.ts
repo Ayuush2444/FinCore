@@ -91,6 +91,18 @@ api.patch('/profile', async (req, res) => {
 
 const walletView = `SELECT b.*, (balance::numeric-held::numeric)::numeric(18,2)::text AS available
   FROM (${balances}) b`
+api.get('/wallet-summary', async (req, res) => {
+  const user = await actor(req, ['customer'])
+  const { rows: [summary] } = await db.query(`SELECT
+    COALESCE(sum(balance::numeric),0)::numeric(22,2) AS balance,
+    COALESCE(sum(held::numeric),0)::numeric(22,2) AS held,
+    COALESCE(sum(available::numeric),0)::numeric(22,2) AS available,
+    COALESCE((SELECT sum(t.amount) FROM transfers t LEFT JOIN reversals r ON r.transfer_id=t.id
+      WHERE t.owner_id=$1 AND r.id IS NULL AND t.created_at >= date_trunc('month', now(), 'UTC')),0)
+      ::numeric(22,2) AS month_transfers
+    FROM (${walletView}) w WHERE owner_id=$1`, [user.id])
+  send(res, summary)
+})
 api.get('/wallets', async (req, res) => {
   const user = await actor(req, ['customer'])
   const {limit, offset} = page.parse(req.query)

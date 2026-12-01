@@ -1,0 +1,46 @@
+name: FinCore quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fincore
+          POSTGRES_PASSWORD: ci-test-only
+          POSTGRES_DB: fincore
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fincore -d fincore"
+          --health-interval 5s --health-timeout 4s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://fincore:ci-test-only@localhost:5432/fincore
+      FINCORE_DB_TEST: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix backend
+      - run: npm run build --prefix frontend
+      - run: npm run migrate --prefix backend && npm run seed --prefix backend
+      - run: npm test --prefix backend
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r analytics-service/requirements.txt
+      - run: cd analytics-service && ../.venv/bin/python -m pytest
+      - run: npm audit --prefix backend --audit-level high && npm audit --prefix frontend --audit-level high
+      - run: docker compose build
+        env:
+          POSTGRES_PASSWORD: ci-test-only
+          MFA_SECRET: ci-test-only
+          WEBHOOK_SECRET: ci-test-only
+
